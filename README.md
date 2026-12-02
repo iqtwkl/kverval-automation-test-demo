@@ -55,7 +55,7 @@ Cypress:
 
 ## Isi folder
 
-    nilai.py, layanan.py        modul yang diuji
+    nilai.py, service.py        modul yang diuji
     api_nilai.py, app_login.py  API dan halaman web
     unit/, integration/         pytest
     postman/                    koleksi API test

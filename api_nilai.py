@@ -2,7 +2,7 @@
 import json
 import sqlite3
 import threading
-from layanan import LayananNilai, RepoNilai
+from service import ServiceNilai, RepoNilai
 
 REPO = RepoNilai()          # database SQLite di memori
 KUNCI = threading.Lock()    # database dipakai satu request pada satu waktu
@@ -27,7 +27,7 @@ def post_nilai(isi, simulasi=""):
 
     repo = RepoGagal() if simulasi == "db-gagal" else REPO
     with KUNCI:
-        status = LayananNilai(repo).proses(nim, *nilai)
+        status = ServiceNilai(repo).proses(nim, *nilai)
 
     if status == "Error: Nilai tidak valid":
         return 422, {"error": "Nilai tidak valid"}

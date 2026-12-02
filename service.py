@@ -17,7 +17,7 @@ class RepoNilai:
             "SELECT status FROM nilai WHERE nim = ?", (nim,)).fetchone()
         return baris[0] if baris else None
 
-class LayananNilai:
+class ServiceNilai:
     def __init__(self, repo, hitung=hitung_nilai_akhir):
         self.repo = repo
         self.hitung = hitung
